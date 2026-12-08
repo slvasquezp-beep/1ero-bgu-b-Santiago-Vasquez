@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huellitas &amp; Más | Todo para tus Mascotas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <div class="top-banner">
+    Envío gratis en pedidos mayores a $40 • Nutrición, juguetes, descanso y cuidado para todo tipo de mascotas
+  </div>
+
+  <!-- Encabezado y navegación -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#inicio" class="logo">
+        <span class="logo-icon">🐾</span>
+        <div>
+          <strong>Huellitas &amp; Más</strong>
+          <small>Mundo Mascotas</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+      <nav class="nav" id="mainNav">
+        <a href="#inicio">Inicio</a>
+        <a href="#mascotas">Mascotas</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#cuidados">Consejos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button class="cart-btn" id="openCartBtn" aria-label="Abrir carrito">
+        🛒 <span class="cart-label">Carrito</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sección Hero -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Nueva colección 2026</span>
+        <h1>Todo lo que tu mejor amigo necesita en un solo lugar</h1>
+        <p>
+          Encuentra comida nutritiva, snacks naturales, juguetes interactivos, camas cómodas,
+          acuarios, jaulas y accesorios para perros, gatos, aves, peces y pequeñas mascotas.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalogo" class="btn btn-primary">Explorar catálogo</a>
+          <a href="#mascotas" class="btn btn-outline">Elegir por mascota</a>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <div class="mini-feature">
+          <span>🍖</span>
+          <div>
+            <strong>Comida Premium</strong>
+            <small>Croquetas, húmeda y snacks</small>
+          </div>
+        </div>
+        <div class="mini-feature">
+          <span>🎾</span>
+          <div>
+            <strong>Juguetes Duraderos</strong>
+            <small>Diversión e inteligencia</small>
+          </div>
+        </div>
+        <div class="mini-feature">
+          <span>🛏️</span>
+          <div>
+            <strong>Confort y Hábitats</strong>
+            <small>Camas, peceras y jaulas</small>
+          </div>
+        </div>
+        <div class="mini-feature">
+          <span>🧴</span>
+          <div>
+            <strong>Salud e Higiene</strong>
+            <small>Shampoos, cepillos y arenas</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filtro rápido por tipo de mascota -->
+  <section class="section pets-section" id="mascotas">
+    <div class="container">
+      <div class="section-header">
+        <h2>¿Para qué mascota estás buscando?</h2>
+        <p>Selecciona un compañero para filtrar productos pensados especialmente para él.</p>
+      </div>
+
+      <div class="pet-cards" id="petQuickFilters">
+        <button class="pet-card active" data-pet="todas">
+          <span class="pet-emoji">🐾</span>
+          <strong>Todas</strong>
+          <small>Ver catálogo completo</small>
+        </button>
+        <button class="pet-card" data-pet="perros">
+          <span class="pet-emoji">🐶</span>
+          <strong>Perros</strong>
+          <small>Comida, correas, juguetes</small>
+        </button>
+        <button class="pet-card" data-pet="gatos">
+          <span class="pet-emoji">🐱</span>
+          <strong>Gatos</strong>
+          <small>Rascadores, arena, snacks</small>
+        </button>
+        <button class="pet-card" data-pet="aves">
+          <span class="pet-emoji">🦜</span>
+          <strong>Aves</strong>
+          <small>Semillas, jaulas, perchas</small>
+        </button>
+        <button class="pet-card" data-pet="peces">
+          <span class="pet-emoji">🐠</span>
+          <strong>Peces</strong>
+          <small>Escamas, filtros, acuarios</small>
+        </button>
+        <button class="pet-card" data-pet="roedores">
+          <span class="pet-emoji">🐹</span>
+          <strong>Pequeñas mascotas</strong>
+          <small>Conejos, hámsters, heno</small>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo interactivo -->
+  <section class="section catalog-section" id="catalogo">
+    <div class="container">
+      <div class="section-header">
+        <h2>Catálogo de Productos</h2>
+        <p>Combina filtros por mascota, categoría o busca por palabra clave.</p>
+      </div>
+
+      <!-- Barra de filtros y búsqueda -->
+      <div class="catalog-controls">
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Buscar comida, pelota, rascador, filtro, cama..."
+          />
+        </div>
+
+        <div class="select-group">
+          <select id="petFilter" aria-label="Filtrar por mascota">
+            <option value="todas">Todas las mascotas</option>
+            <option value="perros">Perros</option>
+            <option value="gatos">Gatos</option>
+            <option value="aves">Aves</option>
+            <option value="peces">Peces</option>
+            <option value="roedores">Pequeñas mascotas</option>
+          </select>
+
+          <select id="sortFilter" aria-label="Ordenar productos">
+            <option value="destacados">Ordenar: Destacados</option>
+            <option value="precio-asc">Precio: Menor a mayor</option>
+            <option value="precio-desc">Precio: Mayor a menor</option>
+            <option value="nombre">Nombre: A - Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Botones de categoría -->
+      <div class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="todas">Todo</button>
+        <button class="tab-btn" data-category="comida">Comida y Snacks</button>
+        <button class="tab-btn" data-category="juguetes">Juguetes</button>
+        <button class="tab-btn" data-category="descanso">Camas y Hábitats</button>
+        <button class="tab-btn" data-category="accesorios">Accesorios y Paseo</button>
+        <button class="tab-btn" data-category="higiene">Salud e Higiene</button>
+      </div>
+
+      <p class="results-info" id="resultsInfo"></p>
+
+      <!-- Grilla de productos -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Consejos y cuidados -->
+  <section class="section tips-section" id="cuidados">
+    <div class="container">
+      <div class="section-header">
+        <h2>Guía rápida de bienestar</h2>
+        <p>Pequeños hábitos diarios que mejoran la calidad de vida de tus compañeros.</p>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <span class="tip-icon">🥗</span>
+          <h3>Alimentación equilibrada</h3>
+          <p>
+            Elige alimentos adaptados a la etapa de vida (cachorro, adulto o senior) y evita
+            dar sobras con sal, cebolla, chocolate o condimentos.
+          </p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon">🧩</span>
+          <h3>Estimulación mental</h3>
+          <p>
+            Los juguetes interactivos, rascadores, túneles y columpios reducen el estrés,
+            previenen el aburrimiento y fortalecen el vínculo contigo.
+          </p>
+        </article>
+        <article class="tip-card">
+          <span class="tip-icon">💧</span>
+          <h3>Agua fresca e higiene</h3>
+          <p>
+            Cambia el agua a diario, limpia bebederos, peceras o bandejas sanitarias con
+            frecuencia y cepilla el pelaje según su tipo de manto.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto y boletín -->
+  <section class="section contact-section" id="contacto">
+    <div class="container contact-box">
+      <div class="contact-info">
+        <h2>¿Necesitas ayuda para elegir?</h2>
+        <p>
+          Déjanos tu correo o consulta y recibe recomendaciones de alimentación, tallas de
+          arneses, cuidados y ofertas de temporada.
+        </p>
+        <ul class="contact-list">
+          <li>📍 Envíos a todo el país</li>
+          <li>🕒 Atención: Lunes a Sábado, 9:00 a 19:00</li>
+          <li>✉️ contacto@huellitasymas.ejemplo</li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <label>
+          Tu nombre
+          <input type="text" id="contactName" required placeholder="Ej. Camila Pérez" />
+        </label>
+        <label>
+          Correo electrónico
+          <input type="email" id="contactEmail" required placeholder="tu@correo.com" />
+        </label>
+        <label>
+          ¿Qué mascota tienes y qué buscas?
+          <textarea id="contactMsg" rows="3" required placeholder="Ej. Tengo un gato de 2 años y busco alimento sin cereales..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Enviar consulta</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>🐾 <strong>Huellitas &amp; Más</strong> — Tienda y guía para todo tipo de mascotas.</p>
+      <p><small>Proyecto estático listo para GitHub Pages • 2026</small></p>
+    </div>
+  </footer>
+
+  <!-- Panel lateral del Carrito -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <h3>Tu Carrito 🛒</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <div class="cart-summary-row">
+        <span>Envío</span>
+        <strong id="cartShipping">$0.00</strong>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Finalizar pedido</button>
+      <button class="btn btn-ghost btn-block" id="clearCartBtn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <!-- Modal de detalles de producto -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-btn modal-close" id="closeModalBtn" aria-label="Cerrar detalle">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
